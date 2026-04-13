@@ -1,0 +1,198 @@
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #0a0a14;
+  --color-text: #ffffff;
+  --color-text-muted: #a0a0b8;
+  --color-accent: #00e5ff;
+  --transition-duration: 0.6s;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   Scroll Track — tall scrollable area
+   ======================================== */
+.scroll-track {
+  /* height set dynamically by JS based on panel count */
+  position: relative;
+}
+
+/* ========================================
+   Sticky Frame — two-column layout pinned in viewport
+   ======================================== */
+.sticky-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .sticky-frame {
+    padding: 0 6rem;
+  }
+}
+
+/* ========================================
+   Left Column — text panels scroll through
+   ======================================== */
+.text-column {
+  position: relative;
+  /* Match the image height so text aligns vertically with it */
+  aspect-ratio: 4 / 3;
+}
+
+.text-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding-right: 1rem;
+  /* JS controls transform and opacity directly */
+  will-change: transform, opacity;
+}
+
+.card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.text-panel h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.text-panel p {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feature-list li {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* ========================================
+   Right Column — images stack up in place
+   ======================================== */
+.image-column {
+  position: relative;
+  display: grid;
+  will-change: transform, opacity;
+}
+
+.image-layer {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition:
+    opacity var(--transition-duration) ease,
+    transform var(--transition-duration) ease;
+}
+
+/* Each successive image offsets slightly to show the stacking */
+.image-layer[data-index="0"] { z-index: 1; }
+.image-layer[data-index="1"] { z-index: 2; margin-top: 20px; margin-left: -10px; }
+.image-layer[data-index="2"] { z-index: 3; margin-top: 40px; margin-left: -20px; }
+.image-layer[data-index="3"] { z-index: 4; margin-top: 60px; margin-left: -30px; }
+
+/* Images stay visible once revealed — they accumulate */
+.image-layer.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.placeholder-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 500;
+}
+
+/* ========================================
+   Placeholder Sections
+   ======================================== */
+.placeholder-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 50vh;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #2d1654;
+}
+
+.placeholder-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.placeholder-section p {
+  color: var(--color-text-muted);
+  max-width: 500px;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 768px) {
+  .sticky-frame {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .image-column {
+    order: -1;
+  }
+
+  .text-column {
+    min-height: 280px;
+  }
+}
